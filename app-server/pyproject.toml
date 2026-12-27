@@ -15,3 +15,11 @@ build-backend = "uv_build"
 
 [tool.fastapi]
 entrypoint = "app_server.main:app"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
