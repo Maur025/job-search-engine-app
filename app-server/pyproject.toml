@@ -9,9 +9,21 @@ dependencies = [
     "fastapi[standard]>=0.169.0",
 ]
 
-[project.scripts]
-app-server = "app_server:main"
-
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
+
+[tool.fastapi]
+entrypoint = "app_server.main:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

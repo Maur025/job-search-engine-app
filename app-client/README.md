@@ -1,39 +1,38 @@
-# Client job search engine
+# Job Search Engine: client
 
-A simple client for searching jobs.
+React Router application in framework mode, with server-side rendering. The user interface is in Spanish.
 
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Setup
 
 ```bash
 pnpm install
 ```
 
-### Development
-
-Start the development server with HMR:
+## Development
 
 ```bash
 pnpm dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The app runs at `http://localhost:5173`.
 
-## Building for Production
-
-Create a production build:
+## Production build
 
 ```bash
 pnpm build
+pnpm start   # serves the build at http://localhost:3000
 ```
 
-## Styling
+## Quality checks
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+```bash
+pnpm lint           # lint; warnings also fail
+pnpm lint:fix       # fix lint issues
+pnpm format         # format, including import order
+pnpm format:check   # check formatting
+pnpm typecheck      # generate route types and run tsc
+```
 
----
+## Tests
 
-Built with ❤️ using React Router.
+Vitest is configured, but there are no tests yet, so `pnpm test` exits with an error.
