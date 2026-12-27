@@ -8,6 +8,15 @@ Buscador de ofertas de empleo, en fase inicial: ambas apps siguen casi como la p
 
 `references/job-search-engine-app-reference.md` es **solo una referencia de planificación**: sirve de guía, no se sigue rigurosamente. Specs e implementación se agregan progresivamente, planificando los detalles con el usuario antes de construir. No implementar algo solo porque aparezca ahí.
 
+## Convenciones de código
+
+Aplican a `app-client/` y `app-server/`.
+
+- Nombres claros y declarativos para variables y funciones, que expliquen su propósito. Evitar nombres abreviados o de una letra como `t()` o `s = a + b`.
+- Código y comentarios solo en inglés. El contenido (textos visibles, documentación) puede estar en español u otro idioma.
+- Sin God classes ni archivos inmensos: dividir por responsabilidad.
+- Reutilizar el código existente antes de crear código nuevo.
+
 ## Comandos
 
 Cada app es independiente; no hay workspace ni comandos en la raíz.
