@@ -1,6 +1,6 @@
 # SPEC 01 — Base del proyecto
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** —
 > **Date:** 2026-12-27
 > **Objective:** Dejar el repositorio limpio, documentado y con lint, formato y CI en ambas apps, listo para construir funcionalidades.
@@ -69,21 +69,21 @@ Condiciones comunes de ambos workflows:
 
 ## Acceptance criteria
 
-- [ ] Existen `README.md` en inglés, `LICENSE` MIT con `maur025` y `.gitignore` en la raíz.
-- [ ] Desde `app-server/`, `uv run fastapi dev` levanta el servidor sin indicar un archivo.
-- [ ] `GET /api/health` responde 200 con `{"status": "ok"}`.
-- [ ] `GET /` y `GET /items/1` responden 404.
-- [ ] No existen `app-server/main.py` ni el script `app-server`.
-- [ ] `uv run ruff check` y `uv run ruff format --check` terminan con código 0.
-- [ ] `pnpm lint`, `pnpm format:check`, `pnpm typecheck` y `pnpm build` terminan con código 0.
-- [ ] Con imports desordenados, `ruff check` falla en el servidor y `format:check` falla en el cliente.
-- [ ] `uv run pytest --version` y `pnpm exec vitest --version` funcionan.
-- [ ] No hay archivos de prueba en el repositorio y ningún workflow ejecuta pruebas.
-- [ ] La portada muestra «Job Search Engine» y el HTML usa `lang="es"`.
-- [ ] No existen `app-client/app/welcome/`, `app-client/Dockerfile` ni `app-client/.dockerignore`.
-- [ ] Un push que solo cambia `app-client/` ejecuta únicamente el CI del cliente.
-- [ ] Un push que solo cambia `app-server/` ejecuta únicamente el CI del servidor.
-- [ ] Los comandos de los tres README y de `CLAUDE.md` existen y funcionan.
+- [x] Existen `README.md` en inglés, `LICENSE` MIT con `maur025` y `.gitignore` en la raíz.
+- [x] Desde `app-server/`, `uv run fastapi dev` levanta el servidor sin indicar un archivo.
+- [x] `GET /api/health` responde 200 con `{"status": "ok"}`.
+- [x] `GET /` y `GET /items/1` responden 404.
+- [x] No existen `app-server/main.py` ni el script `app-server`.
+- [x] `uv run ruff check` y `uv run ruff format --check` terminan con código 0.
+- [x] `pnpm lint`, `pnpm format:check`, `pnpm typecheck` y `pnpm build` terminan con código 0.
+- [x] Con imports desordenados, `ruff check` falla en el servidor y `format:check` falla en el cliente.
+- [x] `uv run pytest --version` y `pnpm exec vitest --version` funcionan.
+- [x] No hay archivos de prueba en el repositorio y ningún workflow ejecuta pruebas.
+- [x] La portada muestra «Job Search Engine» y el HTML usa `lang="es"`.
+- [x] No existen `app-client/app/welcome/`, `app-client/Dockerfile` ni `app-client/.dockerignore`.
+- [x] Un push que solo cambia `app-client/` ejecuta únicamente el CI del cliente.
+- [x] Un push que solo cambia `app-server/` ejecuta únicamente el CI del servidor.
+- [x] Los comandos de los tres README y de `CLAUDE.md` existen y funcionan.
 
 ## Decisions
 
