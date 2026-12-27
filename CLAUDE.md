@@ -1,0 +1,43 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Proyecto
+
+Buscador de ofertas de empleo, en fase inicial: ambas apps siguen casi como la plantilla. Licencia prevista: MIT, copyright `maur025`.
+
+`references/job-search-engine-app-reference.md` es **solo una referencia de planificación**: sirve de guía, no se sigue rigurosamente. Specs e implementación se agregan progresivamente, planificando los detalles con el usuario antes de construir. No implementar algo solo porque aparezca ahí.
+
+## Comandos
+
+Cada app es independiente; no hay workspace ni comandos en la raíz.
+
+Backend (`app-server/`, Python 3.14, `uv`):
+
+```bash
+uv sync                        # instalar dependencias
+uv run fastapi dev main.py     # servidor con recarga, :8000 (docs en /docs)
+uv add <paquete>               # agregar dependencia
+```
+
+Frontend (`app-client/`, `pnpm`):
+
+```bash
+pnpm install
+pnpm dev          # :5173
+pnpm build
+pnpm start        # sirve el build SSR
+pnpm typecheck    # genera tipos de rutas y ejecuta tsc
+```
+
+Aún no hay linter ni framework de pruebas en ninguna de las dos apps.
+
+## Arquitectura
+
+- `app-server/`: FastAPI. La app vive en `main.py` (raíz de `app-server`), no en el paquete `src/app_server/`; este solo expone el script `app-server`, que no levanta el servidor.
+- `app-client/`: React Router 8 en modo framework con **SSR activo** (`react-router.config.ts`), Vite y Tailwind CSS 4 (tema en `app/app.css`, sin `tailwind.config`). Las rutas se declaran en `app/routes.ts`; los tipos `./+types/*` se generan con `typecheck`/`dev`. Alias `~/*` → `app/*`.
+- Cliente y servidor todavía no están conectados (sin proxy, CORS ni llamadas a la API).
+
+## Avisos
+
+- `app-client/Dockerfile` es el de la plantilla: usa `npm ci` y `package-lock.json`, pero el proyecto usa `pnpm`, así que falla tal como está.
