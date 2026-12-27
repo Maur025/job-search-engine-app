@@ -4,10 +4,7 @@ const appName = "Job Search Engine";
 const appDescription = "Buscador de ofertas de empleo.";
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: appName },
-    { name: "description", content: appDescription },
-  ];
+  return [{ title: appName }, { name: "description", content: appDescription }];
 }
 
 export default function Home() {
