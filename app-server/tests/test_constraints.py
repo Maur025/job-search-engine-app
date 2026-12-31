@@ -1,5 +1,6 @@
 from dataclasses import asdict
 from datetime import UTC, datetime, timedelta, timezone
+from enum import StrEnum
 
 import pytest
 from sqlalchemy import delete, func, select, text
@@ -36,7 +37,11 @@ CLOSED_COLUMNS = [
 
 @pytest.mark.parametrize(("table", "column", "enum_class"), CLOSED_COLUMNS)
 def test_closed_columns_accept_only_listed_values(
-    session: Session, user_job: UserJob, table: str, column: str, enum_class: type
+    session: Session,
+    user_job: UserJob,
+    table: str,
+    column: str,
+    enum_class: type[StrEnum],
 ) -> None:
     update = text(f"UPDATE {table} SET {column} = :value")
 
@@ -117,8 +122,10 @@ def test_datetimes_are_returned_in_utc(session: Session, job: Job) -> None:
     job.published_at = datetime(2026, 1, 1, 8, tzinfo=la_paz)
     session.commit()
 
-    assert job.published_at == datetime(2026, 1, 1, 12, tzinfo=UTC)
-    assert job.published_at.tzinfo == UTC
+    published_at = job.published_at
+    assert published_at is not None
+    assert published_at == datetime(2026, 1, 1, 12, tzinfo=UTC)
+    assert published_at.tzinfo == UTC
 
 
 def test_rejects_datetimes_without_timezone(session: Session, job: Job) -> None:

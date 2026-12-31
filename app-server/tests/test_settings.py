@@ -1,3 +1,4 @@
+# cspell:words delenv setenv postgresql
 from pathlib import Path
 
 import pytest
@@ -13,18 +14,23 @@ def env_file(tmp_path: Path) -> Path:
     return env_file
 
 
+def load_settings(env_file: Path | None) -> Settings:
+    # Pylance does not see the `_env_file` argument that BaseSettings accepts.
+    return Settings(_env_file=env_file)  # pyright: ignore[reportCallIssue]
+
+
 def url_of(relative_path: str) -> str:
     return f"sqlite:///{APP_SERVER_DIR / relative_path}"
 
 
 def test_reads_the_env_file_of_the_server() -> None:
-    assert Settings.model_config["env_file"] == APP_SERVER_DIR / ".env"
+    assert Settings.model_config.get("env_file") == APP_SERVER_DIR / ".env"
 
 
 def test_uses_the_default_url(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("DATABASE_URL")
 
-    assert Settings(_env_file=None).database_url == url_of("data/job_search.db")
+    assert load_settings(None).database_url == url_of("data/job_search.db")
 
 
 def test_env_file_overrides_the_default(
@@ -32,7 +38,7 @@ def test_env_file_overrides_the_default(
 ) -> None:
     monkeypatch.delenv("DATABASE_URL")
 
-    settings = Settings(_env_file=env_file)
+    settings = load_settings(env_file)
 
     assert settings.database_url == url_of("data/from_env_file.db")
 
@@ -40,7 +46,7 @@ def test_env_file_overrides_the_default(
 def test_environment_variable_overrides_the_env_file(
     database_url: str, env_file: Path
 ) -> None:
-    assert Settings(_env_file=env_file).database_url == database_url
+    assert load_settings(env_file).database_url == database_url
 
 
 def test_relative_path_does_not_depend_on_the_current_directory(

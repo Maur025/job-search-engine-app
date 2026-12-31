@@ -1,4 +1,5 @@
 from logging.config import fileConfig
+from typing import Literal
 
 from alembic import context
 from sqlalchemy import Connection
@@ -10,7 +11,9 @@ from app_server.database.types import UtcDateTime
 from app_server.settings import Settings
 
 
-def render_item(type_: str, item: object, autogen_context: object) -> str | bool:
+def render_item(
+    type_: str, item: object, autogen_context: object
+) -> str | Literal[False]:
     # Migrations must not depend on application types, which can change later.
     if type_ == "type" and isinstance(item, UtcDateTime):
         return "sa.DateTime()"
