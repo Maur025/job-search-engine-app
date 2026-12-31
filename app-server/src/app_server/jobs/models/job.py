@@ -1,7 +1,8 @@
 import uuid
 from datetime import date, datetime
+from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, ForeignKey, UniqueConstraint
+from sqlalchemy import CheckConstraint, ForeignKey, Numeric, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app_server.database.base import Base, checked_text_enum
@@ -32,8 +33,8 @@ class Job(Base):
         checked_text_enum(Modality, "modality_values")
     )
     area: Mapped[str | None]
-    salary_min: Mapped[float | None]
-    salary_max: Mapped[float | None]
+    salary_min: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
+    salary_max: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
     salary_currency: Mapped[str | None]
     salary_period: Mapped[SalaryPeriod | None] = mapped_column(
         checked_text_enum(SalaryPeriod, "salary_period_values")

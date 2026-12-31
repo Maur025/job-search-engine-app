@@ -2,7 +2,7 @@ import uuid
 from datetime import UTC, datetime
 from enum import StrEnum
 
-from sqlalchemy import Enum, MetaData
+from sqlalchemy import Enum, MetaData, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from app_server.database.types import UtcDateTime
@@ -40,8 +40,12 @@ class Base(DeclarativeBase):
         primary_key=True, default=uuid.uuid7, sort_order=-1
     )
     created_at: Mapped[datetime] = mapped_column(
-        UtcDateTime, default=utc_now, sort_order=1
+        UtcDateTime, default=utc_now, server_default=func.now(), sort_order=1
     )
     updated_at: Mapped[datetime] = mapped_column(
-        UtcDateTime, default=utc_now, onupdate=utc_now, sort_order=1
+        UtcDateTime,
+        default=utc_now,
+        onupdate=utc_now,
+        server_default=func.now(),
+        sort_order=1,
     )

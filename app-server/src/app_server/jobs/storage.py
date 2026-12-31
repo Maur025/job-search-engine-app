@@ -1,6 +1,7 @@
 import uuid
 from dataclasses import asdict, dataclass
 from datetime import date, datetime
+from decimal import Decimal
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -24,8 +25,8 @@ class JobData:
     country: str | None = None
     modality: Modality | None = None
     area: str | None = None
-    salary_min: float | None = None
-    salary_max: float | None = None
+    salary_min: Decimal | None = None
+    salary_max: Decimal | None = None
     salary_currency: str | None = None
     salary_period: SalaryPeriod | None = None
     language: str | None = None
