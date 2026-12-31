@@ -4,11 +4,11 @@ A job offer search engine. The name is provisional.
 
 ## Status
 
-Early stage: only the project foundation is in place. The server exposes a health check and the client shows a landing page. They are not connected to each other, and there is no job search yet.
+Early stage. The server has a SQLite database with versioned migrations and exposes only a health check; the client shows a landing page. They are not connected to each other, and there is no job search yet.
 
 ## Stack
 
-- **Server:** Python, FastAPI, uv, Ruff, pytest.
+- **Server:** Python, FastAPI, SQLite, SQLAlchemy, Alembic, uv, Ruff, pytest.
 - **Client:** React, React Router (SSR), Vite, Tailwind CSS, TypeScript, pnpm, Oxlint, Prettier, Vitest.
 
 ## Structure
@@ -37,8 +37,11 @@ Server, at `http://localhost:8000` (API docs at `/docs`):
 ```bash
 cd app-server
 uv sync
+uv run alembic upgrade head   # create or update the database
 uv run fastapi dev
 ```
+
+The server does not start until the database is up to date. Configuration and migrations are described in [the server README](app-server/README.md).
 
 Client, at `http://localhost:5173`:
 
@@ -57,12 +60,13 @@ pnpm dev
 | Format           | `uv run ruff format`           | `pnpm format`          |
 | Check formatting | `uv run ruff format --check`   | `pnpm format:check`    |
 | Type check       | Not set up                     | `pnpm typecheck`       |
+| Tests            | `uv run pytest`                | `pnpm test`            |
 
-pytest and Vitest are configured, but there are no tests yet, so both exit with an error if run.
+Vitest is configured, but the client has no tests yet, so `pnpm test` exits with an error.
 
 ## CI
 
-GitHub Actions runs one workflow per app on every push that changes that app or its workflow file. The workflows check lint and formatting; the client one also type checks and builds. Neither runs tests.
+GitHub Actions runs one workflow per app on every push that changes that app or its workflow file. Both workflows check lint and formatting. The server one also applies the migrations, checks that they match the models and runs the tests; the client one also type checks and builds, without tests.
 
 ## License
 
