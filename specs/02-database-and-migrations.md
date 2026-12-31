@@ -1,6 +1,6 @@
 # SPEC 02 — Base de datos y migraciones
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-31
 > **Objective:** Dar al servidor una base SQLite con esquema versionado por migraciones, donde guardar ofertas sin duplicarlas ni perder los datos del usuario.
@@ -177,29 +177,29 @@ Reglas de versionado del esquema:
 
 ## Acceptance criteria
 
-- [ ] En un clon limpio, `uv run alembic upgrade head` crea `app-server/data/job_search.db` con las cuatro tablas.
-- [ ] El comando usa el mismo archivo si se ejecuta desde otro directorio con `uv run --project` y `alembic -c`.
-- [ ] `uv run alembic check` no detecta diferencias entre modelos y esquema.
-- [ ] `upgrade head`, `downgrade base` y `upgrade head` terminan sin errores en una base vacía.
-- [ ] Cambiar `DATABASE_URL` en `app-server/.env` cambia el archivo usado por la app y por Alembic.
-- [ ] Una variable de entorno `DATABASE_URL` prevalece sobre `.env`.
-- [ ] `git check-ignore` confirma que `.env` y `data/` están ignorados, y que `.env.example` no.
-- [ ] `.env.example` no contiene credenciales ni datos reales.
-- [ ] Con la base sin migrar, la app no arranca y el error incluye `uv run alembic upgrade head`.
-- [ ] Con la base migrada, `GET /api/health` responde 200 con `{"status": "ok"}`.
-- [ ] Cada modelo está en su propio archivo dentro de `jobs/models/` y no existe `jobs/models.py`.
-- [ ] Todas las claves primarias son UUIDv7, y todas las tablas de dominio tienen `created_at` y `updated_at`.
-- [ ] La base rechaza una pareja `(source_id, external_id)` repetida.
-- [ ] La base rechaza valores fuera de lista en `modality`, `salary_period`, `status` y `risk_override`.
-- [ ] La base rechaza una oferta con `source_id` inexistente.
-- [ ] La base rechaza borrar una oferta que tiene fila en `user_jobs`.
-- [ ] Guardar dos veces la misma oferta deja una sola fila, con los datos nuevos y `last_seen_at` actualizado.
-- [ ] Volver a guardar una oferta conserva `id`, `first_seen_at`, `created_at`, y el estado y las notas del usuario.
-- [ ] Un campo que la fuente deja vacío pasa a `NULL`.
-- [ ] Volver a guardar una oferta sin cambios no modifica `updated_at`.
-- [ ] `uv run pytest`, `uv run ruff check` y `uv run ruff format --check` terminan con código 0.
-- [ ] El CI del servidor ejecuta las migraciones, `alembic check` y las pruebas.
-- [ ] Los README y `CLAUDE.md` ya no dicen que el servidor carece de pruebas.
+- [x] En un clon limpio, `uv run alembic upgrade head` crea `app-server/data/job_search.db` con las cuatro tablas.
+- [x] El comando usa el mismo archivo si se ejecuta desde otro directorio con `uv run --project` y `alembic -c`.
+- [x] `uv run alembic check` no detecta diferencias entre modelos y esquema.
+- [x] `upgrade head`, `downgrade base` y `upgrade head` terminan sin errores en una base vacía.
+- [x] Cambiar `DATABASE_URL` en `app-server/.env` cambia el archivo usado por la app y por Alembic.
+- [x] Una variable de entorno `DATABASE_URL` prevalece sobre `.env`.
+- [x] `git check-ignore` confirma que `.env` y `data/` están ignorados, y que `.env.example` no.
+- [x] `.env.example` no contiene credenciales ni datos reales.
+- [x] Con la base sin migrar, la app no arranca y el error incluye `uv run alembic upgrade head`.
+- [x] Con la base migrada, `GET /api/health` responde 200 con `{"status": "ok"}`.
+- [x] Cada modelo está en su propio archivo dentro de `jobs/models/` y no existe `jobs/models.py`.
+- [x] Todas las claves primarias son UUIDv7, y todas las tablas de dominio tienen `created_at` y `updated_at`.
+- [x] La base rechaza una pareja `(source_id, external_id)` repetida.
+- [x] La base rechaza valores fuera de lista en `modality`, `salary_period`, `status` y `risk_override`.
+- [x] La base rechaza una oferta con `source_id` inexistente.
+- [x] La base rechaza borrar una oferta que tiene fila en `user_jobs`.
+- [x] Guardar dos veces la misma oferta deja una sola fila, con los datos nuevos y `last_seen_at` actualizado.
+- [x] Volver a guardar una oferta conserva `id`, `first_seen_at`, `created_at`, y el estado y las notas del usuario.
+- [x] Un campo que la fuente deja vacío pasa a `NULL`.
+- [x] Volver a guardar una oferta sin cambios no modifica `updated_at`.
+- [x] `uv run pytest`, `uv run ruff check` y `uv run ruff format --check` terminan con código 0.
+- [x] El CI del servidor ejecuta las migraciones, `alembic check` y las pruebas.
+- [x] Los README y `CLAUDE.md` ya no dicen que el servidor carece de pruebas.
 
 ## Decisions
 
